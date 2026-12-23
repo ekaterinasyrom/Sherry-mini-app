@@ -235,14 +235,6 @@ export const Map = (props) => {
       maxZoom: 19,
     }).addTo(map);
 
-    // Синяя точка местоположения пользователя
-    const userMarkerIcon = L.divIcon({
-      className: 'leaflet-custom-div-icon',
-      html: '<div class="map-user-dot"></div>',
-      iconSize: L.point(14, 14),
-      iconAnchor: L.point(7, 7),
-    });
-    L.marker(L.latLng(58.0105, 56.2342), { icon: userMarkerIcon }).addTo(map);
     mapObjectRef.current = map;
 
     const timer = setTimeout(() => {
