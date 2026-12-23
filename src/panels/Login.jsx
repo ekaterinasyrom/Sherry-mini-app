@@ -3,14 +3,6 @@ import bridge from '@vkontakte/vk-bridge';
 import { router } from '../routes';
 import { API_URL } from '../api';
 
-// Режим работы: 'test' для проверки в браузере, 'vk' для запуска внутри ВКонтакте
-const isVkEnvironment =
-  bridge.isEmbedded() ||
-  bridge.isWebView() ||
-  window.location.search.includes('vk_app_id');
-
-const AUTH_MODE = isVkEnvironment ? 'vk' : 'test';
-
 // Данные тестового пользователя
 const TEST_USER = {
   id: 123459780,
@@ -39,57 +31,76 @@ const APP_FEATURES = [
   },
 ];
 
+// Ссылки на официальные документы ВКонтакте
+const VK_TERMS_URL = 'https://vk.ru/terms';
+const VK_PRIVACY_URL = 'https://vk.ru/privacy';
+
 export const Login = (props) => {
   // Галочка согласия с правилами
   const [isAgreed, setIsAgreed] = useState(false);
 
-  // Нажатие на кнопку входа через ВК
-  async function handleVkLogin() {
-    try {
-      let userData = null;
-
-      if (AUTH_MODE === 'test') {
-        userData = TEST_USER;
-      } else {
-        await bridge.send('VKWebAppInit');
-        userData = await bridge.send('VKWebAppGetUserInfo');
-      }
-      const userCity = (userData.city && userData.city.title) || 'Пермь';
-      // Отправляем данные на бэкенд и получаем реальный JWT-токен
-      const response = await fetch(`${API_URL}/api/auth/vk`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json',
-         },
-        body: JSON.stringify({
-          vk_id: userData.id,
-          first_name: userData.first_name,
-          last_name: userData.last_name,
-          avatar_url: userData.photo_100 || null,
-          city: userCity,
-          launch_params: AUTH_MODE === 'vk' ? window.location.search : null,
-        }),
-      });
-
-      if (!response.ok) {
-        throw new Error('Ошибка авторизации на сервере');
-      }
-
-      const authData = await response.json();
-
-      // Сохраняем реальный JWT-токен и данные пользователя в память браузера
-      localStorage.setItem('vk_token', authData.access_token);
-      localStorage.setItem('user_id', userData.id);
-      localStorage.setItem('user_name', `${userData.first_name} ${userData.last_name}`);
-      localStorage.setItem('user_avatar', userData.photo_100);
-      localStorage.setItem('user_city', userCity);
-
-      // Переходим в каталог
-      router.navigate('/catalog');
-    } catch (error) {
-      console.log('Ошибка входа:', error);
-      alert('Не удалось войти через ВКонтакте');
-    }
+  // Открытие официальных правил ВКонтакте во внешнем окне
+  function openVkLegalDoc(e, url) {
+    e.preventDefault();
+    window.open(url, '_blank', 'noopener,noreferrer');
   }
+
+  // Как переключать режимы выделите нужный блок и нажмите Ctrl + / 
+
+  // НАЧАЛО ТЕСТОВОЙ ЧАСТИ (вход без сервера и БД)
+  function handleVkLogin() {
+    localStorage.setItem('vk_token', 'demo_token');
+    localStorage.setItem('user_id', TEST_USER.id);
+    localStorage.setItem('user_name', `${TEST_USER.first_name} ${TEST_USER.last_name}`);
+    localStorage.setItem('user_avatar', TEST_USER.photo_100);
+    localStorage.setItem('user_city', TEST_USER.city.title);
+    router.navigate('/catalog');
+  }
+  // КОНЕЦ ТЕСТОВОЙ ЧАСТИ
+
+  // НАЧАЛО ЧАСТИ ВХОДА ЧЕРЕЗ VK (с сервером и БД)
+  // async function handleVkLogin() {
+  //   try {
+  //     await bridge.send('VKWebAppInit');
+  //     const userData = await bridge.send('VKWebAppGetUserInfo');
+  //     const userCity = (userData.city && userData.city.title) || 'Пермь';
+
+  //     // Отправляем данные на сервер и получаем реальный JWT-токен
+  //     const response = await fetch(`${API_URL}/api/auth/vk`, {
+  //       method: 'POST',
+  //       headers: {
+  //         'Content-Type': 'application/json',
+  //       },
+  //       body: JSON.stringify({
+  //         vk_id: userData.id,
+  //         first_name: userData.first_name,
+  //         last_name: userData.last_name,
+  //         avatar_url: userData.photo_100 || null,
+  //         city: userCity,
+  //         launch_params: window.location.search || null,
+  //       }),
+  //     });
+
+  //     if (!response.ok) {
+  //       throw new Error('Ошибка авторизации на сервере');
+  //     }
+
+  //     const authData = await response.json();
+
+  //     // Сохраняем реальный JWT-токен и данные пользователя в память браузера
+  //     localStorage.setItem('vk_token', authData.access_token);
+  //     localStorage.setItem('user_id', userData.id);
+  //     localStorage.setItem('user_name', `${userData.first_name} ${userData.last_name}`);
+  //     localStorage.setItem('user_avatar', userData.photo_100);
+  //     localStorage.setItem('user_city', userCity);
+
+  //     router.navigate('/catalog');
+  //   } catch (error) {
+  //     console.log('Ошибка входа:', error);
+  //     alert('Не удалось войти через ВКонтакте');
+  //   }
+  // }
+  // КОНЕЦ ЧАСТИ ВХОДА ЧЕРЕЗ VK
 
   return (
     <div id={props.id} className="auth-wrapper">
@@ -130,19 +141,21 @@ export const Login = (props) => {
           <div className="agreement-text">
             Я принимаю{' '}
             <a
-              href="https://vk.com"
+              href={VK_TERMS_URL}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="agreement-link"
+              onClick={(e) => openVkLegalDoc(e, VK_TERMS_URL)}
             >
               условия использования
             </a>{' '}
             и{' '}
             <a
-              href="https://vk.com"
+              href={VK_PRIVACY_URL}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="agreement-link"
+              onClick={(e) => openVkLegalDoc(e, VK_PRIVACY_URL)}
             >
               политику конфиденциальности
             </a>
@@ -163,3 +176,4 @@ export const Login = (props) => {
     </div>
   );
 };
+
