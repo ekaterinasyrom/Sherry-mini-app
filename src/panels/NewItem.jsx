@@ -18,7 +18,6 @@ const CATEGORIES_LIST = [
 ];
 
 
-// TODO: BACKEND — заменить на данные из GET /api/districts?city={userCity}
 const DISTRICTS_BY_CITY = {
   'Санкт-Петербург': [
     'Адмиралтейский', 'Василеостровский', 'Выборгский', 'Калининский',
@@ -208,7 +207,7 @@ export const NewItem = (props) => {
       validPhotos.push({
         id: `${Date.now()}-${Math.random()}`,
         preview: URL.createObjectURL(file),
-        file, // TODO: BACKEND — исходный объект File для отправки через FormData
+        file, 
       });
     }
 
@@ -255,7 +254,6 @@ export const NewItem = (props) => {
     description.trim().length > 0 &&
     Number(pricePerDay) > 0;
 
-  // TODO: BACKEND — отправка формы POST /api/items (multipart/form-data с photos[i].file)
     async function handlePublish() {
     if (!isFormValid) return;
 
@@ -340,8 +338,6 @@ export const NewItem = (props) => {
     }
   }
 
-
-  // TODO: BACKEND — сохранение черновика POST /api/items/draft
   function handleSaveDraft() {
     const districtPart = location.split('·')[1]?.trim() || 'Центральный';
     const firstPhotoUrl =
@@ -370,8 +366,6 @@ export const NewItem = (props) => {
     localStorage.setItem('new_item_draft', JSON.stringify(draftPayload));
     router.navigate('/profile');
   }
-
-
 
 
   const unavailableRangeText = formatUnavailableRange(unavailableDates);
