@@ -5,11 +5,19 @@ import { useActiveVkuiLocation } from '@vkontakte/vk-mini-apps-router';
 import {
   Login, Catalog, Filters, Map, Item, Profile, Booking, NewItem, Favorites, Notifications,
 } from './panels';
-import { DEFAULT_VIEW_PANELS } from './routes';
+import { DEFAULT_VIEW_PANELS, router } from './routes';
 
 export const App = () => {
   const { panel } = useActiveVkuiLocation();
   const activePanel = panel || DEFAULT_VIEW_PANELS.LOGIN;
+
+  useEffect(() => {
+    const savedToken = localStorage.getItem('vk_token');
+    if (savedToken && savedToken !== 'demo_token' && activePanel === DEFAULT_VIEW_PANELS.LOGIN) {
+      router.navigate('/catalog');
+    }
+  }, [activePanel]);
+
 
   const [fetchedUser, setUser] = useState(null);
 
