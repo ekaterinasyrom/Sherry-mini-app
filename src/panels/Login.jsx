@@ -1,7 +1,8 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import bridge from '@vkontakte/vk-bridge';
 import { router } from '../routes';
 import { API_URL } from '../api';
+
 
 // Данные тестового пользователя
 const TEST_USER = {
