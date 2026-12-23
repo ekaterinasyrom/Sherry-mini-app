@@ -111,8 +111,7 @@ export const Catalog = (props) => {
     }
   }, []);
 
-  // Данные пользователя из localStorage
-    // Данные пользователя из VK Bridge (fetchedUser) или localStorage
+  // Данные пользователя из VK Bridge (fetchedUser) или localStorage
   const vkUser = props.fetchedUser;
   const firstName =
     (vkUser && vkUser.first_name) ||
