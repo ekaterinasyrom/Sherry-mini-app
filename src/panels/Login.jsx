@@ -55,7 +55,7 @@ export const Login = (props) => {
         userData = await bridge.send('VKWebAppGetUserInfo');
       }
       const userCity = (userData.city && userData.city.title) || 'Пермь';
-      // Отправляем данные на твой бэкенд и получаем реальный JWT-токен
+      // Отправляем данные на бэкенд и получаем реальный JWT-токен
       const response = await fetch(`${API_URL}/api/auth/vk`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json',
