@@ -26,7 +26,6 @@ function formatRelativeTime(timestamp, fallbackText) {
   return `${Math.floor(diff / DAY_MS)} дн назад`;
 }
 
-// TODO: BACKEND — заменить на данные из GET /api/notifications
 const DEFAULT_NOTIFICATIONS = [
   {
     id: 'sys-1',
@@ -64,7 +63,6 @@ function loadNotifications() {
   localStorage.setItem('notifications_list', JSON.stringify(filtered));
   return filtered;
 }
-
 
 
 export const Notifications = (props) => {
@@ -160,7 +158,6 @@ export const Notifications = (props) => {
     }
   }
 
-  // TODO: BACKEND — DELETE /api/notifications/{id}
   function handleDeleteNotification(e, id) {
     e.stopPropagation();
     markIdsAsDeleted([id]);
@@ -169,7 +166,6 @@ export const Notifications = (props) => {
     localStorage.setItem('notifications_list', JSON.stringify(updated));
   }
 
-  // TODO: BACKEND — DELETE /api/notifications
   function handleClearAll() {
     const allIds = notifications.map((item) => item.id);
     markIdsAsDeleted(allIds);
@@ -178,8 +174,6 @@ export const Notifications = (props) => {
   }
 
 
-
-  // TODO: BACKEND — PATCH /api/requests/{id} { status: 'approved' | 'rejected' }
   async function handleRequestDecision(e, id, decision) {
     e.stopPropagation();
     const target = notifications.find((item) => item.id === id);
