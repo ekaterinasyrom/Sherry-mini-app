@@ -603,18 +603,20 @@ body {
 
 .item-footer {
   display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 6px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
   margin-top: auto;
+  padding-top: 6px;
 }
-
 
 .item-price {
   font-size: 14px;
   font-weight: 700;
   color: var(--color-primary);
+  white-space: nowrap;
 }
+
 
 .item-rating {
   display: flex;
@@ -851,15 +853,6 @@ body {
 
 .map-canvas .leaflet-tile-pane {
   filter: saturate(0.55) brightness(1.03);
-}
-
-.map-user-dot {
-  width: 14px;
-  height: 14px;
-  background-color: var(--color-accent-nav);
-  border: 2.5px solid #FFFFFF;
-  border-radius: 50%;
-  box-shadow: 0 2px 6px rgba(83, 97, 143, 0.5);
 }
 
 .map-list-section h2 {
@@ -3656,5 +3649,26 @@ body.dark-theme img[src="/star.png"] {
 
   .catalog-scroll-area {
     padding-bottom: 100px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .catalog-content {
+    max-width: 768px;
+  }
+
+  .catalog-scroll-area {
+    padding-bottom: 100px;
+  }
+}
+
+/* Отступ сверху под системную капсулу кнопок VK Mini Apps на мобильных экранах */
+@media (max-width: 767px) {
+  .auth-container,
+  .catalog-content,
+  .item-container,
+  .booking-container,
+  .new-item-container {
+    padding-top: max(56px, calc(env(safe-area-inset-top) + 48px));
   }
 }
