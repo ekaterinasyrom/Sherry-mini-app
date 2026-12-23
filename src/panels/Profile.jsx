@@ -3,7 +3,6 @@ import { router } from '../routes';
 import { API_URL } from '../api';
 import { ITEM_PLACEHOLDER } from '../utils/placeholder';
 
-// TODO: BACKEND — временные моки для работы фронтенда без сервера
 const CITIES_MOCK = [
   {
     id: 2,
@@ -51,8 +50,6 @@ const CITIES_MOCK = [
   },
 ];
 
-// TODO: BACKEND — GET /api/cities?q={searchQuery}
-// Ожидаемый ответ: массив объектов [{ id: number, name: string }]
 async function fetchCitiesApi(searchQuery = '') {
   const q = searchQuery.trim().toLowerCase();
   return CITIES_MOCK
@@ -61,15 +58,12 @@ async function fetchCitiesApi(searchQuery = '') {
     .map(({ id, name }) => ({ id, name }));
 }
 
-// TODO: BACKEND — GET /api/districts?city_id={cityId}&city={cityName}
-// Ожидаемый ответ: массив строк ['Ленинский', 'Свердловский', ...]
 async function fetchDistrictsApi(cityName) {
   const found = CITIES_MOCK.find(
     (c) => c.name.toLowerCase() === String(cityName).toLowerCase()
   );
   return found ? found.districts : [];
 }
-// TODO: BACKEND — заменить на данные из GET /api/profile
 const PROFILE_MOCK = {
   defaultName: 'Пользователь',
   defaultCity: 'Пермь',
@@ -265,7 +259,6 @@ export const Profile = ({ fetchedUser, ...props }) => {
     setCitiesList(nextCities);
   }
 
-  // TODO: BACKEND — здесь можно отправлять PATCH /api/profile/location { city_id, city, district }
   async function handleSelectCity(cityObj) {
     setUserCity(cityObj.name);
     setCitySearch('');
@@ -283,7 +276,6 @@ export const Profile = ({ fetchedUser, ...props }) => {
     localStorage.setItem('user_district', firstDistrict);
   }
 
-  // TODO: BACKEND — здесь можно отправлять PATCH /api/profile/location { city, district }
   async function handleSelectDistrict(districtName) {
     setUserDistrict(districtName);
     setDistrictSearch('');
